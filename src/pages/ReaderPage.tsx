@@ -6,6 +6,7 @@ import { PixelIcon } from '../components/ui/PixelIcon'
 import { Button } from '../components/ui/Button'
 import { useSettings, type TextSize } from '../context/SettingsContext'
 import { useProgress } from '../context/ProgressContext'
+import { MiniGameStage } from '../games/MiniGameStage'
 
 const SCENE_THEMES = [
   'radial-gradient(ellipse at 50% 20%, #3a2a4a, #1b1330 70%)',
@@ -212,21 +213,21 @@ function ReaderView() {
 
       {momentStageOpen && section.interactiveMoment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 px-5 backdrop-blur-sm">
-          <div className="notch-lg w-full max-w-md bg-surface p-8 text-center shadow-2xl">
+          <div className="notch-lg w-full max-w-lg bg-surface p-8 text-center shadow-2xl">
             <p className="mb-2 font-pixel text-[0.65rem] uppercase tracking-[0.28em] text-amber-deep">
               {section.interactiveMoment.type} Mini-Game
             </p>
-            <h3 className="mb-4 font-story text-2xl font-semibold text-ink">{section.interactiveMoment.title}</h3>
+            <h3 className="mb-3 font-story text-2xl font-semibold text-ink">{section.interactiveMoment.title}</h3>
             <p className="mb-6 font-read text-ink-dim">{section.interactiveMoment.instructions}</p>
-            <div className="notch-sm mb-6 flex h-32 items-center justify-center bg-paper-deep font-hud text-lg text-ink-dim">
-              mini-game arrives in a later phase
+            <div className="notch-sm mb-6 min-h-64 bg-paper-deep p-4">
+              <MiniGameStage moment={section.interactiveMoment} onComplete={completeMoment} />
             </div>
-            <div className="flex justify-center gap-3">
-              <Button variant="secondary" onClick={() => setMomentStageOpen(false)}>
-                Not Yet
-              </Button>
-              <Button onClick={completeMoment}>Complete Moment</Button>
-            </div>
+            <button
+              onClick={() => setMomentStageOpen(false)}
+              className="font-pixel text-[0.65rem] tracking-wide text-ink-dim hover:text-amber-deep"
+            >
+              Step away for now
+            </button>
           </div>
         </div>
       )}

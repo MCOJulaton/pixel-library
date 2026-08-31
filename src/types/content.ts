@@ -28,6 +28,8 @@ export interface InteractiveMoment {
   prompt: string
   /** The story text that plays once the moment is completed. */
   completionText: string
+  /** Flavor options for 'choice' moments. Purely cosmetic unless a book chooses to branch on them. */
+  options?: string[]
 }
 
 export interface Section {

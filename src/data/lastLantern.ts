@@ -148,6 +148,10 @@ export const lastLanternChapters: Chapter[] = [
           title: 'Light the Tower',
           instructions: 'Decide how Elias sets the lantern in the stand — and what he says to the city as he does it.',
           prompt: 'The stand was empty. The choice, entirely, was his.',
+          options: [
+            'Light it quietly, and let the flame speak for itself.',
+            'Hold it high, so every street can see it catch.',
+          ],
           completionText:
             'The lantern caught, all at once, brighter than any flame Elias had ever carried — and through the tower’s high window, he watched it answered, one dark street at a time, by lights he thought Asterfall had lost for good.',
         },
