@@ -43,6 +43,17 @@ function ReaderView() {
     return resumeIndex >= 0 ? resumeIndex : 0
   })
   const [momentStageOpen, setMomentStageOpen] = useState(false)
+  const modalRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!momentStageOpen) return
+    modalRef.current?.focus()
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMomentStageOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [momentStageOpen])
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
@@ -213,11 +224,20 @@ function ReaderView() {
 
       {momentStageOpen && section.interactiveMoment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 px-5 backdrop-blur-sm">
-          <div className="notch-lg w-full max-w-lg bg-surface p-8 text-center shadow-2xl">
+          <div
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="moment-stage-title"
+            tabIndex={-1}
+            className="notch-lg w-full max-w-lg bg-surface p-8 text-center shadow-2xl outline-none"
+          >
             <p className="mb-2 font-pixel text-[0.65rem] uppercase tracking-[0.28em] text-amber-deep">
               {section.interactiveMoment.type} Mini-Game
             </p>
-            <h3 className="mb-3 font-story text-2xl font-semibold text-ink">{section.interactiveMoment.title}</h3>
+            <h3 id="moment-stage-title" className="mb-3 font-story text-2xl font-semibold text-ink">
+              {section.interactiveMoment.title}
+            </h3>
             <p className="mb-6 font-read text-ink-dim">{section.interactiveMoment.instructions}</p>
             <div className="notch-sm mb-6 min-h-64 bg-paper-deep p-4">
               <MiniGameStage moment={section.interactiveMoment} onComplete={completeMoment} />

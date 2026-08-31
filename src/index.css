@@ -30,6 +30,7 @@
 
 :root {
   --reader-scale: 1;
+  color-scheme: light;
 }
 :root[data-text-size="sm"] { --reader-scale: 0.9; }
 :root[data-text-size="md"] { --reader-scale: 1; }
@@ -55,6 +56,20 @@ body {
   color: var(--color-ink);
   font-family: var(--font-read);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus: plain outline everywhere, except pixel-notched shapes
+   (clip-path removes any outline drawn outside the box) which get an
+   inset ring instead so the indicator survives the clipped corners. */
+button, a, [role="switch"], [tabindex] {
+  outline-offset: 2px;
+}
+button:focus-visible, a:focus-visible, [role="switch"]:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--color-amber-deep);
+}
+.notch-sm:focus-visible, .notch-lg:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-amber-deep) inset;
 }
 
 /* pixel-notch panel shape, used instead of border-radius throughout */

@@ -24,10 +24,11 @@ export function BookDetailPage() {
     0,
   )
 
-  const resumeChapterId =
-    (bookProgress?.currentChapterId && book.chapters.some((c) => c.id === bookProgress.currentChapterId)
-      ? bookProgress.currentChapterId
-      : book.chapters[0]?.id) ?? book.chapters[0]?.id
+  const resumeChapterId = bookProgress?.bookCompleted
+    ? book.chapters[0]?.id
+    : ((bookProgress?.currentChapterId && book.chapters.some((c) => c.id === bookProgress.currentChapterId)
+        ? bookProgress.currentChapterId
+        : book.chapters[0]?.id) ?? book.chapters[0]?.id)
 
   return (
     <div className="mx-auto max-w-[78rem] px-5 pt-32 pb-24 sm:px-8">
@@ -127,7 +128,7 @@ export function BookDetailPage() {
                   {completed ? (
                     <span className="font-pixel text-[0.6rem] tracking-wide text-moss-deep">DONE</span>
                   ) : !unlocked ? (
-                    <PixelIcon name="bookmark" className="h-3.5 w-3 text-ink-dim" />
+                    <PixelIcon name="lock" className="h-3.5 w-3 text-ink-dim" />
                   ) : null}
                 </>
               )

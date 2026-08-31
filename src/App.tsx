@@ -9,6 +9,7 @@ import { ReaderPage } from './pages/ReaderPage'
 import { MyBooksPage } from './pages/MyBooksPage'
 import { AchievementsPage } from './pages/AchievementsPage'
 import { SettingsPage } from './pages/SettingsPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
               <Route path="/my-books" element={<MyBooksPage />} />
               <Route path="/achievements" element={<AchievementsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </BrowserRouter>

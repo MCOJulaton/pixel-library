@@ -8,6 +8,7 @@ export type PixelIconName =
   | 'clock'
   | 'gate'
   | 'bookmark'
+  | 'lock'
   | 'sound-on'
   | 'sound-off'
   | 'sparkle'
@@ -126,6 +127,21 @@ const ICONS: Record<PixelIconName, { viewBox: string; content: string }> = {
       <rect x="3" y="9" width="2" height="2" fill="currentColor"/>
       <rect x="5" y="9" width="2" height="2" fill="currentColor"/>
       <rect x="8" y="9" width="1" height="1" fill="currentColor"/>
+    `,
+  },
+  lock: {
+    viewBox: '0 0 10 12',
+    content: `
+      <rect x="3" y="0" width="4" height="1" fill="currentColor"/>
+      <rect x="2" y="1" width="1" height="2" fill="currentColor"/>
+      <rect x="7" y="1" width="1" height="2" fill="currentColor"/>
+      <rect x="1" y="4" width="8" height="1" fill="currentColor"/>
+      <rect x="1" y="5" width="1" height="6" fill="currentColor"/>
+      <rect x="8" y="5" width="1" height="6" fill="currentColor"/>
+      <rect x="1" y="11" width="8" height="1" fill="currentColor"/>
+      <rect x="2" y="5" width="6" height="6" fill="currentColor" opacity="0.15"/>
+      <rect x="4" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="4" y="9" width="2" height="1" fill="currentColor"/>
     `,
   },
   'sound-on': {
