@@ -5,6 +5,7 @@ import { DustField } from '../components/ui/DustField'
 import { PixelIcon } from '../components/ui/PixelIcon'
 import { Button } from '../components/ui/Button'
 import { useSettings, type TextSize } from '../context/SettingsContext'
+import { useProgress } from '../context/ProgressContext'
 
 const SCENE_THEMES = [
   'radial-gradient(ellipse at 50% 20%, #3a2a4a, #1b1330 70%)',
@@ -26,14 +27,20 @@ function ReaderView() {
   const navigate = useNavigate()
   const book = getBookById(bookId)
   const settings = useSettings()
+  const progress = useProgress()
   const readerRef = useRef<HTMLDivElement>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
 
   const chapterIndex = book?.chapters.findIndex((c) => c.id === chapterId) ?? -1
   const chapter = chapterIndex >= 0 ? book?.chapters[chapterIndex] : undefined
 
-  const [sectionIndex, setSectionIndex] = useState(0)
-  const [completedMoments, setCompletedMoments] = useState<Set<string>>(new Set())
+  const bookProgress = book ? progress.getBookProgress(book.id) : undefined
+
+  const [sectionIndex, setSectionIndex] = useState(() => {
+    if (!chapter) return 0
+    const resumeIndex = chapter.sections.findIndex((s) => s.id === bookProgress?.currentSectionId)
+    return resumeIndex >= 0 ? resumeIndex : 0
+  })
   const [momentStageOpen, setMomentStageOpen] = useState(false)
 
   useEffect(() => {
@@ -45,7 +52,16 @@ function ReaderView() {
   const section = chapter?.sections[sectionIndex]
   const nextChapter = book && chapterIndex >= 0 ? book.chapters[chapterIndex + 1] : undefined
 
-  const momentDone = section?.interactiveMoment ? completedMoments.has(section.interactiveMoment.id) : true
+  useEffect(() => {
+    if (book && chapter && section) {
+      progress.visitSection(book.id, chapter.id, section.id)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book?.id, chapter?.id, section?.id])
+
+  const momentDone = section?.interactiveMoment
+    ? (bookProgress?.completedMomentIds.includes(section.interactiveMoment.id) ?? false)
+    : true
   const isLastSection = chapter ? sectionIndex === chapter.sections.length - 1 : false
 
   const sceneBackground = SCENE_THEMES[((chapter?.number ?? 1) - 1) % SCENE_THEMES.length]
@@ -68,7 +84,7 @@ function ReaderView() {
 
   const completeMoment = () => {
     if (section.interactiveMoment) {
-      setCompletedMoments((prev) => new Set(prev).add(section.interactiveMoment!.id))
+      progress.completeMoment(book.id, section.interactiveMoment.id)
     }
     setMomentStageOpen(false)
   }
@@ -79,10 +95,12 @@ function ReaderView() {
       setSectionIndex((i) => i + 1)
       return
     }
+    progress.completeChapter(book.id, chapter.id)
     if (nextChapter) {
       navigate(`/read/${book.id}/${nextChapter.id}`)
       return
     }
+    progress.completeBook(book.id)
     navigate(`/library/${book.id}`)
   }
 
